@@ -1,0 +1,115 @@
+---
+// aFun Oy website: one page.
+// An empty value ('') hides its line. Fill these in when ready.
+const businessId = ''; // the Y-tunnus
+const email = '';      // a work email on the company's own domain
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content="aFun Oy is a small software company in Finland." />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>aFun Oy</title>
+	</head>
+	<body>
+		<main>
+			<div class="wrap">
+				<h1>aFun Oy</h1>
+				<p class="lead">A small software company in Finland.</p>
+				<p>We make simple apps for iPhone and Mac that respect your privacy.</p>
+				{email && <p>Contact: <a href={`mailto:${email}`}>{email}</a></p>}
+			</div>
+		</main>
+		<footer>
+			<div class="wrap">
+				<div class="rule">
+					<p>aFun Oy{businessId && <> · Business ID {businessId}</>} · Finland</p>
+					<p>This site uses no cookies and no tracking.</p>
+					<p>© {year} aFun Oy</p>
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>
+
+<style is:global>
+	:root {
+		--bg: #ffffff;
+		--ink: #0a1628;
+		--link: #0b3d91;
+		color-scheme: light dark;
+	}
+	@media (prefers-color-scheme: dark) {
+		:root {
+			--bg: #0a1628;
+			--ink: #ffffff;
+			--link: #9ccbff;
+		}
+	}
+	* {
+		box-sizing: border-box;
+	}
+	html {
+		background: var(--bg);
+		color: var(--ink);
+	}
+	body {
+		margin: 0;
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+		border-top: 10px solid var(--ink);
+		font: 500 1.2rem/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+	}
+	.wrap {
+		max-width: 40rem;
+		margin: 0 auto;
+		padding: 0 1.5rem;
+	}
+	main {
+		flex: 1;
+		padding-top: 16vh;
+	}
+	h1 {
+		font-size: clamp(2.6rem, 9vw, 4.5rem);
+		font-weight: 900;
+		line-height: 1.05;
+		letter-spacing: -0.02em;
+		margin: 0 0 1.25rem;
+	}
+	p {
+		margin: 0 0 1rem;
+	}
+	.lead {
+		font-size: 1.5rem;
+		font-weight: 800;
+	}
+	a {
+		color: var(--link);
+		font-weight: 800;
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 3px;
+	}
+	a:focus-visible {
+		outline: 3px solid var(--link);
+		outline-offset: 3px;
+	}
+	footer {
+		margin-top: 3rem;
+		padding-bottom: 2rem;
+		font-size: 1rem;
+		font-weight: 700;
+	}
+	.rule {
+		border-top: 3px solid var(--ink);
+		padding-top: 1.25rem;
+	}
+	.rule p {
+		margin: 0 0 0.35rem;
+	}
+</style>
