@@ -18,6 +18,8 @@ What could be attacked is the way it is built, so:
 
 - **Packages** (`.npmrc`): nothing runs when a package is installed, nothing younger than a week is taken, and only the npm registry counts.
   The lock file fixes every version and its checksum; `npm audit signatures` checks npm's signature on each.
+- **Node.js** is always the latest LTS, with the npm that comes with it. An older npm is refused (`devEngines` in `package.json`), because it
+  wouldn't know the settings above.
 - **Building** (`deploy.yml`): in an empty machine at GitHub that may only read this repository, has no secrets, and no network while it builds.
   Only the publishing step may publish, only from `main`.
 - **GitHub Actions**: only GitHub's own, each pinned to one exact version. The repository's settings refuse all others.
