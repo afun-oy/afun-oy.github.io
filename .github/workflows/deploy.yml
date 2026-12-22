@@ -1,33 +1,56 @@
-# From Astro's guide "Deploy your Astro Site to GitHub Pages" (docs.astro.build, read 2026-12-20).
+# Builds the page for every pull request, and publishes it from main.
+# Only GitHub's own actions, each pinned to one exact version; the repository's settings allow no others.
 name: Deploy to GitHub Pages
 
 on:
-  # Every push to main publishes the site.
   push:
     branches: [ main ]
-  # Pull requests only build it (a required check before merging).
   pull_request:
     branches: [ main ]
-  # Lets you run it by hand from the Actions tab.
   workflow_dispatch:
 
-permissions:
-  contents: read
+# Nothing is allowed unless a job asks for it.
+permissions: {}
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
-      - name: Checkout your repository using git
+      - name: Get the files
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Install, build, and upload your site
-        uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6.1.4
+        with:
+          persist-credentials: false
+      - name: Get Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.1
+          package-manager-cache: false
+      - name: Install exactly what the lock file says, without running anything
+        run: npm ci --ignore-scripts
+      - name: Check that npm signed every package
+        run: npm audit signatures
+      - name: Build without a network, so nothing can be sent or fetched
+        run: sudo unshare --net -- sudo -u "$USER" env PATH="$PATH" HOME="$HOME" ASTRO_TELEMETRY_DISABLED=1 npm run build
+      - name: Hand the page over
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+          include-hidden-files: true # .well-known/security.txt
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
-    runs-on: ubuntu-latest
-    # Only the deploy job may create a page deployment.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Only this job may publish.
     permissions:
       pages: write
       id-token: write
@@ -35,6 +58,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Publish
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
