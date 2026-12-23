@@ -14,12 +14,18 @@ const year = new Date().getFullYear();
 		<meta name="referrer" content="no-referrer" />
 		<meta name="description" content="Serious work that feels light. aFun Oy is a software company in Finland, for people and for companies." />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<title>aFun Oy</title>
 	</head>
 	<body>
 		<main>
 			<div class="wrap">
-				<h1>a<span class="fun">Fun</span> Oy</h1>
+				<!-- The company's mark: two mirrored F's form an A around one gold dot. -->
+				<svg class="mark" viewBox="22 18 76 84" aria-hidden="true">
+					<path d="M49 26H44C33.08 26 30 29.08 30 40V94M30 68H43.5M71 26H76C86.92 26 90 29.08 90 40V94M90 68H76.5" />
+					<circle cx="60" cy="68" r="9.15" />
+				</svg>
+				<h1><span class="gold">a</span>Fun Oy</h1>
 				<p class="lead">Serious work that feels light.</p>
 				<p>A software company in Finland, for people and for companies.</p>
 				{email && <p>Contact: <a href={`mailto:${email}`}>{email}</a></p>}
@@ -40,19 +46,19 @@ const year = new Date().getFullYear();
 <style is:global>
 	:root {
 		--bg: #ffffff;
-		--ink: #0a1628;
+		--ink: #0b1426;
 		--link: #0b3d91;
-		--joy: #b23c00;
-		--ground: linear-gradient(165deg, #ffffff 0%, #fff7e8 60%, #ffe9c4 100%);
+		--gold: #a8730f;
+		--ground: linear-gradient(165deg, #ffffff 0%, #fff9ee 60%, #ffedcf 100%);
 		color-scheme: light dark;
 	}
 	@media (prefers-color-scheme: dark) {
 		:root {
-			--bg: #0a1628;
-			--ink: #ffffff;
+			--bg: #0b1426;
+			--ink: #f7f6f2;
 			--link: #9ccbff;
-			--joy: #ffc94d;
-			--ground: linear-gradient(165deg, #0a1628 0%, #0f2444 60%, #1b3a66 100%);
+			--gold: #f2b63c;
+			--ground: linear-gradient(165deg, #0b1426 0%, #0f2444 60%, #1b3a66 100%);
 		}
 	}
 	* {
@@ -67,7 +73,7 @@ const year = new Date().getFullYear();
 		min-height: 100vh;
 		display: flex;
 		flex-direction: column;
-		border-top: 10px solid var(--joy);
+		border-top: 10px solid var(--gold);
 		background: var(--ground);
 		font: 500 1.2rem/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 	}
@@ -78,7 +84,7 @@ const year = new Date().getFullYear();
 	}
 	main {
 		flex: 1;
-		padding-top: 16vh;
+		padding-top: 10vh;
 	}
 	h1 {
 		font-size: clamp(2.6rem, 9vw, 4.5rem);
@@ -90,8 +96,22 @@ const year = new Date().getFullYear();
 	p {
 		margin: 0 0 1rem;
 	}
-	.fun {
-		color: var(--joy);
+	.gold {
+		color: var(--gold);
+	}
+	.mark {
+		display: block;
+		width: 5.6rem;
+		margin: 0 0 1.6rem -0.1rem;
+		fill: none;
+		stroke: var(--ink);
+		stroke-width: 7;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.mark circle {
+		fill: var(--gold);
+		stroke: none;
 	}
 	.lead {
 		font-size: 1.5rem;
@@ -115,7 +135,7 @@ const year = new Date().getFullYear();
 		font-weight: 700;
 	}
 	.rule {
-		border-top: 3px solid var(--joy);
+		border-top: 3px solid var(--gold);
 		padding-top: 1.25rem;
 	}
 	.rule p {

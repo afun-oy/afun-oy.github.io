@@ -1,4 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0a1628"/>
-  <text x="32" y="46" text-anchor="middle" font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif" font-size="42" font-weight="800" fill="#ffffff">a</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- The company's mark, with bolder lines than elsewhere: a tab shows it 16 pixels wide. -->
+  <rect width="120" height="120" rx="27" fill="#0b1426"/>
+  <g transform="translate(-4.8 -4.8) scale(1.08)">
+    <path d="M49 26H44C33.08 26 30 29.08 30 40V94M30 68H43.5M71 26H76C86.92 26 90 29.08 90 40V94M90 68H76.5" fill="none" stroke="#f7f6f2" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="60" cy="68" r="10.5" fill="#f2b63c"/>
+  </g>
 </svg>
