@@ -4,6 +4,16 @@ Versions follow [Semantic Versioning](https://semver.org). Entries come from the
 `tools/release.py` writes them. Every [release](https://github.com/afun-oy/afun-oy.github.io/releases) has the finished page as a zip: unpack it and
 open `index.html` to see that version again.
 
+## [1.2.0] - 2026-12-23
+
+### Features
+
+- the company's mark on the page and in the tab (#7)
+
+### Other changes
+
+- releases with the finished page (#6)
+
 ## [1.1.0] - 2026-12-23
 
 ### Features
