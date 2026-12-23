@@ -12,16 +12,16 @@ const year = new Date().getFullYear();
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="referrer" content="no-referrer" />
-		<meta name="description" content="aFun Oy is a small software company in Finland." />
+		<meta name="description" content="Serious work that feels light. aFun Oy is a software company in Finland, for people and for companies." />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<title>aFun Oy</title>
 	</head>
 	<body>
 		<main>
 			<div class="wrap">
-				<h1>aFun Oy</h1>
-				<p class="lead">A small software company in Finland.</p>
-				<p>We make simple apps for iPhone and Mac that respect your privacy.</p>
+				<h1>a<span class="fun">Fun</span> Oy</h1>
+				<p class="lead">Serious work that feels light.</p>
+				<p>A software company in Finland, for people and for companies.</p>
 				{email && <p>Contact: <a href={`mailto:${email}`}>{email}</a></p>}
 			</div>
 		</main>
@@ -42,6 +42,8 @@ const year = new Date().getFullYear();
 		--bg: #ffffff;
 		--ink: #0a1628;
 		--link: #0b3d91;
+		--joy: #b23c00;
+		--ground: linear-gradient(165deg, #ffffff 0%, #fff7e8 60%, #ffe9c4 100%);
 		color-scheme: light dark;
 	}
 	@media (prefers-color-scheme: dark) {
@@ -49,6 +51,8 @@ const year = new Date().getFullYear();
 			--bg: #0a1628;
 			--ink: #ffffff;
 			--link: #9ccbff;
+			--joy: #ffc94d;
+			--ground: linear-gradient(165deg, #0a1628 0%, #0f2444 60%, #1b3a66 100%);
 		}
 	}
 	* {
@@ -63,7 +67,8 @@ const year = new Date().getFullYear();
 		min-height: 100vh;
 		display: flex;
 		flex-direction: column;
-		border-top: 10px solid var(--ink);
+		border-top: 10px solid var(--joy);
+		background: var(--ground);
 		font: 500 1.2rem/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 	}
 	.wrap {
@@ -84,6 +89,9 @@ const year = new Date().getFullYear();
 	}
 	p {
 		margin: 0 0 1rem;
+	}
+	.fun {
+		color: var(--joy);
 	}
 	.lead {
 		font-size: 1.5rem;
@@ -107,7 +115,7 @@ const year = new Date().getFullYear();
 		font-weight: 700;
 	}
 	.rule {
-		border-top: 3px solid var(--ink);
+		border-top: 3px solid var(--joy);
 		padding-top: 1.25rem;
 	}
 	.rule p {
