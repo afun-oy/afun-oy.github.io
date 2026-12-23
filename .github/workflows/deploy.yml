@@ -62,3 +62,35 @@ jobs:
       - name: Publish
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  # A merged release pull request (tools/release.py) changes VERSION: tag it, and keep the finished page with the release.
+  release:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Only this job may write a tag and a release. It runs no foreign code: it takes the page that was just published.
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Get the files
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Tag and publish the version, if it is new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="$(tr -d '[:space:]' < VERSION)"
+          if git rev-parse -q --verify "refs/tags/v$v" > /dev/null; then
+            echo "v$v is already there"
+            exit 0
+          fi
+          awk -v v="$v" 'index($0, "## [" v "]") == 1 { on = 1; next } on && /^## \[/ { exit } on' CHANGELOG.md > notes.md
+          printf '\nTo look at it again: download `website-%s.zip`, unpack it and open `index.html`.\n' "$v" >> notes.md
+          gh run download "$GITHUB_RUN_ID" -n github-pages -D page
+          mkdir site
+          tar -xf page/artifact.tar -C site
+          (cd site && zip -qr "../website-$v.zip" .)
+          gh release create "v$v" "website-$v.zip" --target "$GITHUB_SHA" --title "v$v" --notes-file notes.md
