@@ -1,9 +1,9 @@
 # aFun Oy website
 
-One page, built with [Astro](https://astro.build) and published by GitHub Pages:
+Three short pages, built with [Astro](https://astro.build) and published by GitHub Pages:
 `.github/workflows/deploy.yml` runs on every push to `main`.
 
-- Edit `src/pages/index.astro`. The business ID and the email are at the top.
+- The pages are in `src/pages`, what they share is in `src/layouts/Page.astro`, the business ID and the email are in `src/company.ts`.
 - Every pull request is built by GitHub; that is enough for a change of the text.
 - Preview on your computer, if you must: `npm ci`, then `npm run dev`, and open http://localhost:4321. This runs other people's code on your computer.
 
@@ -19,7 +19,7 @@ page as a zip, so that any version can be looked at again.
 
 ## Safety
 
-The page itself is plain HTML: no scripts, no cookies, nothing from other sites (a content security policy says so to the browser).
+The pages themselves are plain HTML: no scripts, no cookies, nothing from other sites (a content security policy says so to the browser).
 What could be attacked is the way it is built, so:
 
 - **Packages** (`.npmrc`): nothing runs when a package is installed, nothing younger than a week is taken, and only the npm registry counts.
