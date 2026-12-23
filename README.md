@@ -11,6 +11,12 @@ How changes get here: a branch and a pull request whose title follows Convention
 (`docs: …`, `fix: …`, `feat: …`); the build and the title check must pass; then squash-merge.
 `main` is protected, and a local hook blocks direct pushes (`git config core.hooksPath .githooks`).
 
+## Versions
+
+Semantic Versioning: `python3 -I tools/release.py` opens a release pull request with the next version and the changelog, made from the titles since the
+last one. Merging it publishes the page, tags `vX.Y.Z` and makes a [release](https://github.com/afun-oy/afun-oy.github.io/releases) with the finished
+page as a zip, so that any version can be looked at again.
+
 ## Safety
 
 The page itself is plain HTML: no scripts, no cookies, nothing from other sites (a content security policy says so to the browser).
