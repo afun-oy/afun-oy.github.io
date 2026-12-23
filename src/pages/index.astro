@@ -1,144 +1,17 @@
 ---
-// aFun Oy website: one page.
-// An empty value ('') hides its line. Fill these in when ready.
-const businessId = ''; // the Y-tunnus
-const email = '';      // a work email on the company's own domain
-const year = new Date().getFullYear();
+import { email } from '../company';
+import Mark from '../components/Mark.astro';
+import Page from '../layouts/Page.astro';
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="referrer" content="no-referrer" />
-		<meta name="description" content="Serious work that feels light. aFun Oy is a software company in Finland, for people and for companies." />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-		<title>aFun Oy</title>
-	</head>
-	<body>
-		<main>
-			<div class="wrap">
-				<!-- The company's mark: two mirrored F's form an A around one gold dot. -->
-				<svg class="mark" viewBox="22 18 76 84" aria-hidden="true">
-					<path d="M49 26H44C33.08 26 30 29.08 30 40V94M30 68H43.5M71 26H76C86.92 26 90 29.08 90 40V94M90 68H76.5" />
-					<circle cx="60" cy="68" r="9.15" />
-				</svg>
-				<h1><span class="gold">a</span>Fun Oy</h1>
-				<p class="lead">Serious work that feels light.</p>
-				<p>A software company in Finland, for people and for companies.</p>
-				{email && <p>Contact: <a href={`mailto:${email}`}>{email}</a></p>}
-			</div>
-		</main>
-		<footer>
-			<div class="wrap">
-				<div class="rule">
-					<p>aFun Oy{businessId && <> · Business ID {businessId}</>} · Finland</p>
-					<p>This site uses no cookies and no tracking.</p>
-					<p>© {year} aFun Oy</p>
-				</div>
-			</div>
-		</footer>
-	</body>
-</html>
-
-<style is:global>
-	:root {
-		--bg: #ffffff;
-		--ink: #0b1426;
-		--link: #0b3d91;
-		--gold: #a8730f;
-		--ground: linear-gradient(165deg, #ffffff 0%, #fff9ee 60%, #ffedcf 100%);
-		color-scheme: light dark;
-	}
-	@media (prefers-color-scheme: dark) {
-		:root {
-			--bg: #0b1426;
-			--ink: #f7f6f2;
-			--link: #9ccbff;
-			--gold: #f2b63c;
-			--ground: linear-gradient(165deg, #0b1426 0%, #0f2444 60%, #1b3a66 100%);
-		}
-	}
-	* {
-		box-sizing: border-box;
-	}
-	html {
-		background: var(--bg);
-		color: var(--ink);
-	}
-	body {
-		margin: 0;
-		min-height: 100vh;
-		display: flex;
-		flex-direction: column;
-		border-top: 10px solid var(--gold);
-		background: var(--ground);
-		font: 500 1.2rem/1.6 system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-	}
-	.wrap {
-		max-width: 40rem;
-		margin: 0 auto;
-		padding: 0 1.5rem;
-	}
-	main {
-		flex: 1;
-		padding-top: 10vh;
-	}
-	h1 {
-		font-size: clamp(2.6rem, 9vw, 4.5rem);
-		font-weight: 900;
-		line-height: 1.05;
-		letter-spacing: -0.02em;
-		margin: 0 0 1.25rem;
-	}
-	p {
-		margin: 0 0 1rem;
-	}
-	.gold {
-		color: var(--gold);
-	}
-	.mark {
-		display: block;
-		width: 5.6rem;
-		margin: 0 0 1.6rem -0.1rem;
-		fill: none;
-		stroke: var(--ink);
-		stroke-width: 7;
-		stroke-linecap: round;
-		stroke-linejoin: round;
-	}
-	.mark circle {
-		fill: var(--gold);
-		stroke: none;
-	}
-	.lead {
-		font-size: 1.5rem;
-		font-weight: 800;
-	}
-	a {
-		color: var(--link);
-		font-weight: 800;
-		text-decoration: underline;
-		text-decoration-thickness: 2px;
-		text-underline-offset: 3px;
-	}
-	a:focus-visible {
-		outline: 3px solid var(--link);
-		outline-offset: 3px;
-	}
-	footer {
-		margin-top: 3rem;
-		padding-bottom: 2rem;
-		font-size: 1rem;
-		font-weight: 700;
-	}
-	.rule {
-		border-top: 3px solid var(--gold);
-		padding-top: 1.25rem;
-	}
-	.rule p {
-		margin: 0 0 0.35rem;
-	}
-</style>
+<Page
+	front
+	title="aFun Oy"
+	description="Serious work that feels light. aFun Oy is a software company in Finland, for people and for companies."
+>
+	<Mark />
+	<h1><span class="gold">a</span>Fun Oy</h1>
+	<p class="lead">Serious work that feels light.</p>
+	<p>A software company in Finland, for people and for companies.</p>
+	{email && <p>Contact: <a href={`mailto:${email}`}>{email}</a></p>}
+</Page>
